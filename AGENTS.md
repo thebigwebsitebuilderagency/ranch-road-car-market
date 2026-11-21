@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Business contact details live only in `src/lib/site.ts`; why: one place to update phone, WhatsApp and address.
+- Public car reads go through server functions in `src/lib/cars.functions.ts`; admin edits use the browser client under `_authenticated/admin`, guarded by `user_roles`; why: public SSR pages and RLS-scoped admin writes.
+- Car photos sit in the private `car-photos` bucket and are shown through signed URLs (`src/lib/car-images.ts`); why: the workspace blocks public buckets.
+- The first account created becomes admin (database trigger); why: the owner sets up access without manual role edits.
