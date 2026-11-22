@@ -14,6 +14,8 @@ import {
   Car as CarIcon,
   FileText,
 } from "lucide-react";
+import { CarMarquee } from "@/components/site/car-marquee";
+import { PHOTOS } from "@/lib/gallery";
 
 import { CarCard } from "@/components/site/car-card";
 import { EnquiryForm } from "@/components/site/enquiry-form";
@@ -179,6 +181,11 @@ function CarPage() {
             </div>
           ) : null}
         </aside>
+      </section>
+
+      <section className="overflow-hidden bg-secondary py-10 text-secondary-foreground">
+        <p className="mx-auto mb-5 max-w-7xl px-4 font-display text-3xl font-black uppercase sm:px-6">Every car, the Ranch way</p>
+        <CarMarquee photos={[PHOTOS.mechanic, PHOTOS.detailing, PHOTOS.interior, PHOTOS.testDrive, PHOTOS.papers, PHOTOS.keysHandover]} seconds={45} size="sm" />
       </section>
 
       {similar.length > 0 ? (

@@ -3,13 +3,16 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, FileCheck2, HandCoins, Search, ShieldCheck, Star, Wallet } from "lucide-react";
 import { useState } from "react";
 
-import heroImage from "@/assets/hero-showroom.jpg";
 import { CarCard } from "@/components/site/car-card";
+import { CarMarquee } from "@/components/site/car-marquee";
+import { HeroSlideshow } from "@/components/site/hero-slideshow";
+import { PhotoCollage } from "@/components/site/photo-collage";
 import { selectClass } from "@/components/site/field";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
 import { BODY_TYPES, BUDGETS, isBodyType } from "@/lib/cars";
 import { carsQueryOptions } from "@/lib/cars.queries";
+import { LIFE_PHOTOS, LOT_PHOTOS, MOTION_PHOTOS, PHOTOS } from "@/lib/gallery";
 import { SITE } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -29,6 +32,8 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(carsQueryOptions()),
   component: Home,
 });
+
+const HERO_PHOTOS = [PHOTOS.showroom, ...MOTION_PHOTOS];
 
 const BODY_ICONS: Record<string, string> = {
   Hatchback: "City-friendly & easy to park",
@@ -72,7 +77,7 @@ function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-secondary">
-        <img src={heroImage} alt="Ranch Car Bazar showroom lot at sunset" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <HeroSlideshow photos={HERO_PHOTOS} />
         <div className="hero-scrim absolute inset-0 -z-10" />
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pb-24 sm:pt-28">
           <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-foreground">
@@ -114,6 +119,20 @@ function Home() {
         <div className="lane-line" />
       </section>
 
+      <section className="overflow-hidden bg-secondary py-10 text-secondary-foreground">
+        <div className="mx-auto mb-6 flex max-w-7xl flex-wrap items-end justify-between gap-3 px-4 sm:px-6">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-accent">On the move</p>
+            <p className="font-display text-4xl font-black uppercase sm:text-5xl">Cars rolling through our lot</p>
+          </div>
+          <p className="text-sm text-secondary-foreground/70">Hover to pause · tap a photo to enlarge</p>
+        </div>
+        <div className="space-y-4">
+          <CarMarquee photos={LOT_PHOTOS} seconds={55} />
+          <CarMarquee photos={MOTION_PHOTOS} seconds={45} reverse size="sm" />
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <SectionHeading eyebrow="Browse by type" title="What are you looking for?" />
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -122,7 +141,7 @@ function Home() {
               key={b}
               to="/cars"
               search={{ body: b }}
-              className="group rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-card"
+              className="reveal group rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-card"
             >
               <p className="font-display text-3xl font-black uppercase group-hover:text-primary">{b}</p>
               <p className="mt-1 text-sm text-muted-foreground">{BODY_ICONS[b]}</p>
@@ -159,7 +178,7 @@ function Home() {
         </SectionHeading>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PROMISES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="border-l-4 border-primary pl-4">
+            <div key={title} className="reveal border-l-4 border-primary pl-4">
               <Icon className="h-8 w-8 text-primary" />
               <p className="mt-3 font-display text-2xl font-extrabold uppercase">{title}</p>
               <p className="mt-1 text-muted-foreground">{text}</p>
@@ -169,7 +188,8 @@ function Home() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-4 pb-16 sm:px-6 md:grid-cols-2">
-        <div className="rounded-2xl bg-primary p-8 text-primary-foreground">
+        <div className="reveal group relative isolate overflow-hidden rounded-2xl bg-primary p-8 text-primary-foreground">
+          <img src={PHOTOS.evaluation.src} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25 mix-blend-multiply transition-transform duration-700 group-hover:scale-110" />
           <p className="text-sm font-bold uppercase tracking-[0.2em] opacity-80">Selling or exchanging?</p>
           <p className="mt-2 font-display text-5xl font-black uppercase leading-[0.9]">Get the best price for your car</p>
           <p className="mt-3 opacity-90">Free doorstep evaluation in Ranchi. Instant payment, we handle the RC transfer.</p>
@@ -177,7 +197,9 @@ function Home() {
             <Link to="/sell">Get my car's price <ArrowRight /></Link>
           </Button>
         </div>
-        <div className="rounded-2xl bg-secondary p-8 text-secondary-foreground">
+        <div className="reveal group relative isolate overflow-hidden rounded-2xl bg-secondary p-8 text-secondary-foreground">
+          <img src={PHOTOS.loan.src} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-110" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-secondary via-secondary/85 to-secondary/40" />
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-accent">Car loan</p>
           <p className="mt-2 font-display text-5xl font-black uppercase leading-[0.9]">Drive home with a small down payment</p>
           <p className="mt-3 text-secondary-foreground/80">Check your monthly EMI in seconds and apply with minimal documents.</p>
@@ -187,12 +209,21 @@ function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <SectionHeading eyebrow="Life at the bazar" title="From inspection to key handover">
+          A peek at what happens before a car reaches you. Tap any photo to see it bigger.
+        </SectionHeading>
+        <div className="mt-10">
+          <PhotoCollage photos={LIFE_PHOTOS} />
+        </div>
+      </section>
+
       <section className="bg-muted/60 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading eyebrow="Happy customers" title="Ranchi drives with us" />
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {REVIEWS.map((r) => (
-              <figure key={r.name} className="rounded-xl border border-border bg-card p-6 shadow-card">
+              <figure key={r.name} className="reveal rounded-xl border border-border bg-card p-6 shadow-card">
                 <div className="flex gap-0.5 text-accent">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" />

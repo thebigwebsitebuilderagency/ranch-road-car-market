@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { CarCard } from "@/components/site/car-card";
 import { selectClass } from "@/components/site/field";
 import { PageHero } from "@/components/site/page-hero";
+import { PHOTOS } from "@/lib/gallery";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -100,7 +101,7 @@ function CarsPage() {
 
   return (
     <>
-      <PageHero eyebrow="Buy a car" title="Cars on the lot">
+      <PageHero eyebrow="Buy a car" title="Cars on the lot" image={PHOTOS.hatchbackCity.src} imageAlt={PHOTOS.hatchbackCity.alt}>
         Every car is inspected, priced fairly and ready for a test drive. Can't find what you want? Tell us — we'll source it.
       </PageHero>
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">

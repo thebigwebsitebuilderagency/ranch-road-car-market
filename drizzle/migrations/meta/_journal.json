@@ -15,6 +15,13 @@
       "when": 1795262557631,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795328627119,
+      "tag": "0002_dealer_crm_leads",
+      "breakpoints": true
     }
   ]
 }

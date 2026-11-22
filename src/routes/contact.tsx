@@ -3,6 +3,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PageHero } from "@/components/site/page-hero";
+import { CarMarquee } from "@/components/site/car-marquee";
+import { PHOTOS } from "@/lib/gallery";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { Button } from "@/components/ui/button";
 import { SITE, whatsappLink } from "@/lib/site";
@@ -30,7 +32,7 @@ function ContactPage() {
   ];
   return (
     <>
-      <PageHero eyebrow="Contact" title="Come see the cars">
+      <PageHero eyebrow="Contact" title="Come see the cars" image={PHOTOS.lotDusk.src} imageAlt={PHOTOS.lotDusk.alt}>
         Drop by for a test drive, call us, or send a WhatsApp — we usually reply within minutes.
       </PageHero>
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2">
@@ -78,6 +80,9 @@ function ContactPage() {
             whatsappIntro={`Hi ${SITE.name},`}
           />
         </div>
+      </section>
+      <section className="overflow-hidden pb-16">
+        <CarMarquee photos={[PHOTOS.showroom, PHOTOS.lotDusk, PHOTOS.testDrive, PHOTOS.keysHandover, PHOTOS.detailing, PHOTOS.mechanic]} seconds={50} />
       </section>
     </>
   );

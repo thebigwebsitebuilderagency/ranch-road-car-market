@@ -95,11 +95,13 @@ export type Database = {
           car_label: string
           created_at: string
           details: Json
+          follow_up_at: string | null
           id: string
           kind: string
           message: string
           name: string
           phone: string
+          source: string
           status: string
         }
         Insert: {
@@ -107,11 +109,13 @@ export type Database = {
           car_label?: string
           created_at?: string
           details?: Json
+          follow_up_at?: string | null
           id?: string
           kind: string
           message?: string
           name: string
           phone: string
+          source?: string
           status?: string
         }
         Update: {
@@ -119,11 +123,13 @@ export type Database = {
           car_label?: string
           created_at?: string
           details?: Json
+          follow_up_at?: string | null
           id?: string
           kind?: string
           message?: string
           name?: string
           phone?: string
+          source?: string
           status?: string
         }
         Relationships: [
@@ -132,6 +138,38 @@ export type Database = {
             columns: ["car_id"]
             isOneToOne: false
             referencedRelation: "cars"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_notes: {
+        Row: {
+          author_id: string | null
+          body: string
+          created_at: string
+          enquiry_id: string
+          id: string
+        }
+        Insert: {
+          author_id?: string | null
+          body: string
+          created_at?: string
+          enquiry_id: string
+          id?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          enquiry_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_notes_enquiry_id_fkey"
+            columns: ["enquiry_id"]
+            isOneToOne: false
+            referencedRelation: "enquiries"
             referencedColumns: ["id"]
           },
         ]

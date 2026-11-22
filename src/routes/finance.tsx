@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PageHero } from "@/components/site/page-hero";
+import { PhotoTrio } from "@/components/site/photo-collage";
+import { PHOTOS } from "@/lib/gallery";
 import { Slider } from "@/components/ui/slider";
 import { LOAN_DEFAULTS, calcEmi, formatPrice, formatRupees } from "@/lib/finance";
 
@@ -64,7 +66,7 @@ function FinancePage() {
 
   return (
     <>
-      <PageHero eyebrow="Car loan" title="Easy EMIs on every car">
+      <PageHero eyebrow="Car loan" title="Easy EMIs on every car" image={PHOTOS.loan.src} imageAlt={PHOTOS.loan.alt}>
         Loans from leading banks and NBFCs, arranged at our showroom. Approval in as little as 24 hours.
       </PageHero>
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_1fr]">
@@ -123,6 +125,9 @@ function FinancePage() {
             </ul>
           </div>
         </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <PhotoTrio photos={[PHOTOS.familyNewCar, PHOTOS.loan, PHOTOS.innovaAerial]} />
       </section>
     </>
   );

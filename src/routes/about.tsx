@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 
-import heroImage from "@/assets/hero-showroom.jpg";
 import { PageHero } from "@/components/site/page-hero";
+import { PhotoTrio } from "@/components/site/photo-collage";
+import { PHOTOS } from "@/lib/gallery";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
 
@@ -32,11 +33,14 @@ const CHECKS = [
 function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About us" title="A bazar built on trust">
+      <PageHero eyebrow="About us" title="A bazar built on trust" image={PHOTOS.familyNewCar.src} imageAlt={PHOTOS.familyNewCar.alt}>
         Ranch Car Bazar started with a simple idea: buying a used car in Ranchi should feel as safe as buying a new one.
       </PageHero>
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
-        <img src={heroImage} alt="Cars lined up at the Ranch Car Bazar lot" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-lift" />
+        <div className="relative">
+          <img src={PHOTOS.showroom.src} alt={PHOTOS.showroom.alt} className="reveal aspect-[4/3] w-full -rotate-1 rounded-2xl object-cover shadow-lift transition-transform duration-500 hover:rotate-0" />
+          <img src={PHOTOS.keysHandover.src} alt={PHOTOS.keysHandover.alt} className="reveal absolute -bottom-8 -right-4 hidden w-2/5 rotate-3 rounded-xl border-4 border-card object-cover shadow-lift transition-transform duration-500 hover:rotate-0 hover:scale-105 sm:block" />
+        </div>
         <div>
           <SectionHeading eyebrow="Our story" title="Local people, honest cars" />
           <div className="mt-5 space-y-4 text-lg text-muted-foreground">
@@ -66,7 +70,10 @@ function AboutPage() {
               </li>
             ))}
           </ul>
-          <Button asChild size="lg" className="mt-10">
+          <div className="mt-10">
+            <PhotoTrio photos={[PHOTOS.mechanic, PHOTOS.interior, PHOTOS.detailing]} />
+          </div>
+          <Button asChild size="lg" className="mt-14">
             <Link to="/cars">Browse inspected cars <ArrowRight /></Link>
           </Button>
         </div>

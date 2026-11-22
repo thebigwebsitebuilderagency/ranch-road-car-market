@@ -5,6 +5,8 @@ import { useState } from "react";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { Field, selectClass } from "@/components/site/field";
 import { PageHero } from "@/components/site/page-hero";
+import { PhotoTrio } from "@/components/site/photo-collage";
+import { PHOTOS } from "@/lib/gallery";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/sell")({
@@ -50,7 +52,7 @@ function SellPage() {
 
   return (
     <>
-      <PageHero eyebrow="Sell or exchange" title="Get the best price for your car">
+      <PageHero eyebrow="Sell or exchange" title="Get the best price for your car" image={PHOTOS.evaluation.src} imageAlt={PHOTOS.evaluation.alt}>
         No middlemen, no haggling with strangers. A fair offer from a showroom Ranchi trusts.
       </PageHero>
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
@@ -131,6 +133,9 @@ function SellPage() {
             }
           />
         </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <PhotoTrio photos={[PHOTOS.evaluation, PHOTOS.papers, PHOTOS.keysHandover]} />
       </section>
     </>
   );
