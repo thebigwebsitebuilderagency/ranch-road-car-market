@@ -28,7 +28,9 @@ export const listPublicCars = createServerFn({ method: "GET" }).handler(async ()
   const client = publicClient();
   const { data, error } = await client.from("cars").select("*").order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
-  return withImages(client, data ?? []);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  // Rows come from the RLS-scoped public read, so only published cars' photos get signed.
+  return withImages(supabaseAdmin, data ?? []);
 });
 
 export const getPublicCar = createServerFn({ method: "GET" })
@@ -38,6 +40,7 @@ export const getPublicCar = createServerFn({ method: "GET" })
     const { data, error } = await client.from("cars").select("*").eq("slug", slug).maybeSingle();
     if (error) throw new Error(error.message);
     if (!data) throw notFound();
-    const [car] = await withImages(client, [data]);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const [car] = await withImages(supabaseAdmin, [data]);
     return car!;
   });
