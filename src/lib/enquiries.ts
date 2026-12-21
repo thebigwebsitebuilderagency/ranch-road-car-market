@@ -40,7 +40,7 @@ export async function submitEnquiry(input: EnquiryInput): Promise<void> {
     message: input.message?.trim() ?? "",
     car_id: input.carId ?? null,
     car_label: input.carLabel ?? "",
-    details: (input.details ?? {}) as Json,
+    details: (input.details ?? {}) as Exclude<Json, null>,
   });
   if (error) throw new Error("We couldn't send your request. Please call or WhatsApp us instead.");
 }
