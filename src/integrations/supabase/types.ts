@@ -39,6 +39,7 @@ export type Database = {
           variant: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           body: string
           color?: string
@@ -94,7 +95,7 @@ export type Database = {
           car_id: string | null
           car_label: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           follow_up_at: string | null
           id: string
           kind: string
@@ -104,11 +105,12 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           car_id?: string | null
           car_label?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           follow_up_at?: string | null
           id?: string
           kind: string
@@ -122,7 +124,7 @@ export type Database = {
           car_id?: string | null
           car_label?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           follow_up_at?: string | null
           id?: string
           kind?: string
@@ -150,6 +152,7 @@ export type Database = {
           enquiry_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
@@ -181,6 +184,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
